@@ -1,0 +1,115 @@
+================================================================================
+                    ONLINE BOOKSTORE DATABASE
+                    Entity-Relationship Diagram
+================================================================================
+
+┌─────────────────────┐
+│      AUTHORS        │
+├─────────────────────┤
+│ PK  AuthorID        │
+│     FirstName       │
+│     LastName        │
+│     Email           │
+│     Bio             │
+└──────────┬──────────┘
+           │
+           │ 1
+           │
+           │ Many
+           │
+           ▼
+┌─────────────────────┐         ┌─────────────────────┐
+│       BOOKS         │◄────────┤    PUBLISHERS       │
+├─────────────────────┤    Many │├─────────────────────┤
+│ PK  BookID          │    1    ││ PK  PublisherID     │
+│     ISBN (UNIQUE)   │         ││     PublisherName   │
+│     Title           │         ││     Address         │
+│ FK  AuthorID        │─────────┘│     Phone           │
+│ FK  PublisherID     │         ││     Email           │
+│     PublicationDate │         └─────────────────────┘
+│     Price           │
+│     Category        │
+│     StockQuantity   │
+│     Description     │
+└──────────┬──────────┘
+           │
+           │ 1
+           │
+           │ Many
+           │
+           ▼
+┌─────────────────────┐
+│   ORDERDETAILS      │
+├─────────────────────┤
+│ PK  OrderDetailID   │
+│ FK  OrderID         │─────────┐
+│ FK  BookID          │         │
+│     Quantity        │         │
+│     UnitPrice       │         │
+│     Subtotal        │         │
+└─────────────────────┘         │
+                                │
+                                │ Many
+                                │
+                                │ 1
+                                │
+                                ▼
+┌─────────────────────┐         ┌─────────────────────┐
+│      ORDERS         │◄────────┤     CUSTOMERS       │
+├─────────────────────┤    Many │├─────────────────────┤
+│ PK  OrderID         │    1    ││ PK  CustomerID     │
+│ FK  CustomerID      │─────────┘│     FirstName      │
+│     OrderDate       │         ││     LastName       │
+│     ShippingAddress │         ││     Email (UNIQUE) │
+│     ShippingCity    │         ││     Phone          │
+│     ShippingState   │         ││     Address        │
+│     ShippingZipCode │         ││     City           │
+│     OrderStatus     │         ││     State          │
+│     TotalAmount     │         ││     ZipCode        │
+└─────────────────────┘         ││     RegistrationDate│
+                                └─────────────────────┘
+
+================================================================================
+RELATIONSHIP SUMMARY:
+================================================================================
+
+1. Authors (1) ────────< (Many) Books
+   - One author can write many books
+   - Each book has one author
+
+2. Publishers (1) ─────< (Many) Books
+   - One publisher publishes many books
+   - Each book has one publisher
+
+3. Customers (1) ──────< (Many) Orders
+   - One customer can place many orders
+   - Each order belongs to one customer
+
+4. Orders (1) ─────────< (Many) OrderDetails
+   - One order contains many order detail lines
+   - Each order detail belongs to one order
+
+5. Books (1) ──────────< (Many) OrderDetails
+   - One book can appear in many order details
+   - Each order detail references one book
+
+================================================================================
+KEY CONSTRAINTS:
+================================================================================
+
+PRIMARY KEYS (PK):
+- AuthorID, PublisherID, BookID, CustomerID, OrderID, OrderDetailID
+
+FOREIGN KEYS (FK):
+- Books.AuthorID → Authors.AuthorID
+- Books.PublisherID → Publishers.PublisherID
+- Orders.CustomerID → Customers.CustomerID
+- OrderDetails.OrderID → Orders.OrderID
+- OrderDetails.BookID → Books.BookID
+
+UNIQUE CONSTRAINTS:
+- Books.ISBN (must be unique)
+- Customers.Email (must be unique)
+
+================================================================================
+
